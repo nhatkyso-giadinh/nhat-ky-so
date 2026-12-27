@@ -70,6 +70,23 @@ input[type=date]{width:auto}
 .doc{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 4px}
 .trang{border-top:1px solid var(--ke);padding:22px 0;break-inside:avoid}
 .trang h2{font-size:1.35rem}
+/* quét thẻ */
+.mt{max-width:620px;margin:0 auto}
+.mt ol{padding-left:1.3em}.mt li{margin-bottom:.4em}
+.ar{position:fixed;inset:0;background:#10161f;z-index:20;color:#fff;overflow:hidden}
+.ar canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;cursor:default}
+.ar .thoat{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));background:rgba(16,22,31,.78)}
+.ar .nhacar{position:absolute;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(16,22,31,.78);padding:10px 18px;border-radius:14px;width:max-content;max-width:88vw;text-align:center;margin:0}
+.ar .nhacar:empty{display:none}
+.hop{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;background:var(--trang);color:var(--muc);border-radius:18px;border:3px solid var(--muc);padding:24px 18px 14px}
+.hop[hidden]{display:none}
+.hop .ten{position:absolute;left:16px;top:-19px;background:var(--do);color:#fff;font:700 1.05rem/1 var(--serif);padding:10px 16px;border-radius:999px}
+.hop .cau{font:400 1.25rem/1.45 var(--serif);min-height:3.7em;margin:0 0 4px}
+.hop .cau span+span{opacity:0}
+.hop a.an{display:inline-block;font:italic 700 1.3rem/1.35 var(--serif);color:#a30f1a;text-underline-offset:5px;text-decoration-thickness:1.5px;padding:8px 0;animation:hien .5s}
+.hop button.lai{background:none;border:0;color:var(--mo);font:inherit;font-size:.92rem;text-decoration:underline;padding:8px 0;cursor:pointer}
+.hop .cuoi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 18px;min-height:50px}
+@keyframes hien{from{opacity:0;transform:translateY(8px)}}
 /* soạn thẻ */
 .soan fieldset{border:1px solid var(--ke);background:var(--trang);border-radius:14px;padding:16px 20px 20px;margin:0 0 18px;min-width:0}
 .soan legend{font:700 1.25rem var(--serif);padding:0 8px}
@@ -82,11 +99,12 @@ input[type=date]{width:auto}
 .dinh{position:sticky;top:0;background:var(--giay);padding:12px 0;z-index:2;border-bottom:1px solid var(--ke);margin-bottom:20px}
 /* in thẻ */
 .inthe{display:grid;grid-template-columns:repeat(2,90mm);gap:5mm;justify-content:center}
-.tin{width:90mm;height:62mm;background:var(--nen);border:1px dashed #9a8f78;padding:5mm;display:grid;grid-template-columns:1fr 27mm;grid-template-rows:auto 1fr;gap:1mm 4mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.tin .so{font:700 9mm/1 var(--serif)}
-.tin .v{font:4.1mm/1.42 var(--serif);align-self:center}
-.tin img{width:27mm;height:25mm;object-fit:cover;object-position:50% 60%;margin:-3mm 0 0;grid-row:1/3;grid-column:2;align-self:start}
-.tin .qr{width:27mm;height:27mm;grid-column:2;grid-row:1/3;align-self:end}
+.tin{position:relative;width:90mm;height:62mm;background:var(--nen);border:1px dashed #9a8f78;padding:5mm;display:grid;grid-template-columns:1fr 40mm;gap:4mm;align-items:center;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tin .so{position:absolute;left:5mm;top:5mm;font:700 9mm/1 var(--serif)}
+.tin img{position:absolute;left:18mm;top:2mm;width:19mm;height:19mm;display:block}
+.tin .v{font:3.9mm/1.36 var(--serif);align-self:start;margin-top:17mm}
+.tin .qr{width:40mm;height:40mm;grid-column:2;display:block}
+.tin .goi{position:absolute;right:5mm;bottom:3.4mm;width:40mm;text-align:center;font:600 2.6mm/1.2 var(--sans)}
 footer{max-width:1040px;width:100%;margin:0 auto;padding:18px 20px 30px;border-top:1px solid var(--ke);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:.92rem}
 footer a{padding:6px 0}
 #tin{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--muc);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;width:max-content;max-width:92vw;text-align:center;z-index:9}
@@ -117,18 +135,23 @@ const T=(c,p,s,o={})=>({k:'t',c,p,s,r:.1,a:PI*2,...o});
 const hop=(c,p,s,o={})=>S(c,p,s,{e1:.22,e2:.22,...o});
 const tru=(c,p,s,o={})=>S(c,p,s,{e1:.16,e2:1,...o});
 const HAI=[-1,1];
-function mat(y,z,s=1,d=.3,x=0){return[
+function mieng(c,x,y,z,s=1){return[
+ T(c,[x,y,z],[.105*s,.1*s,.1*s],{a:PI,r:.24,rz:PI,im:1}),
+ S('#7d1f2b',[x,y-.055*s,z-.005],[.105*s,.1*s,.04*s],{noi:1}),S('#f28b8b',[x,y-.1*s,z+.022*s],[.065*s,.045*s,.025*s],{noi:1})]}
+function mat(y,z,s=1,d=.3,x=0){d=Math.max(d,.29)*1.08;return[
  ...HAI.flatMap(i=>[
-  S(NAU,[x+i*d*s,y,z],[.085*s,.115*s,.05*s],{mat:1}),
-  S('#ffffff',[x+i*d*s+.03*s,y+.045*s,z+.045*s],[.028*s,.034*s,.015*s],{mat:1}),
-  S('#f2a097',[x+i*(d+.17)*s,y-.17*s,z-.015],[.1*s,.06*s,.025*s])]),
- T(NAU,[x,y-.1*s,z],[.12*s,.1*s,.12*s],{a:PI,r:.2,rz:PI})]}
-const tay=(x,y,z=0,g=.62)=>HAI.flatMap(i=>[
- S(NAU,[0,-g/2,0],[.062,g/2+.03,.062],{e1:.7,piv:[i*x,y,z],ben:i}),
- S(KEM,[0,-g,0],[.12,.12,.12],{piv:[i*x,y,z],ben:i})]);
+  S(NAU,[x+i*d*s,y+.02,z],[.125*s,.165*s,.055*s],{mat:1}),
+  S('#6b4a3a',[x+i*d*s,y-.05*s,z+.022*s],[.085*s,.08*s,.042*s],{mat:1}),
+  S('#ffffff',[x+i*d*s+.04*s,y+.085*s,z+.05*s],[.048*s,.056*s,.018*s],{mat:1,sang:1}),
+  S('#ffffff',[x+i*d*s-.042*s,y-.045*s,z+.058*s],[.024*s,.027*s,.012*s],{mat:1,sang:1}),
+  S('#ff9d9a',[x+i*(d+.2)*s,y-.19*s,z-.02],[.125*s,.075*s,.03*s])]),
+ ...mieng(NAU,x,y-.13*s,z+.005,s)]}
+const tay=(x,y,z=0,g=.62)=>{g*=.8;return HAI.flatMap(i=>[
+ S(NAU,[0,-g/2,0],[.085,g/2+.04,.085],{e1:.7,piv:[i*x,y,z],ben:i}),
+ S(KEM,[0,-g-.02,0],[.165,.165,.165],{piv:[i*x,y,z],ben:i})])};
 const chan=(x,y)=>HAI.flatMap(i=>[
- S(NAU,[i*x,(y-1.2)/2,0],[.065,(y+1.2)/2+.05,.065],{e1:.7}),
- S(DO,[i*x,-1.19,.09],[.17,.1,.25])]);
+ S(NAU,[i*x,(y-1.2)/2,0],[.09,(y+1.2)/2+.05,.09],{e1:.7}),
+ S(DO,[i*x,-1.14,.08],[.23,.15,.28]),S('#ff8b8b',[i*x-.05,-1.05,.2],[.07,.035,.05])]);
 const DS=[
 ['Ly Sữa',()=>[tru('#fffdf6',[0,-.12,0],[.7,.72,.7],{t:.1}),tru('#bcd8e6',[0,.68,0],[.8,.16,.8]),tru('#fffdf6',[0,.8,0],[.7,.06,.7]),T('#b9d3df',[0,-.78,0],[.64,.64,.64],{rx:PI/2,r:.09}),...mat(.05,.7),...tay(.74,.12),...chan(.3,-.8)]],
 ['Nón Bảo Hiểm',()=>[S('#f7d9b8',[0,-.3,.02],[.78,.62,.74]),S('#2f6f9f',[0,.2,-.04],[1,.84,1],{e1:.9}),S('#f7d9b8',[0,-.36,.42],[.72,.44,.58]),hop('#1f4f74',[0,.14,.9],[.62,.06,.26],{rx:.2}),S('#ffffff',[0,.24,-.04],[.17,.83,1.01]),...mat(-.26,.99,.95),...tay(.8,-.5,0,.5),...chan(.28,-.84)]],
@@ -136,11 +159,11 @@ const DS=[
 ['Đèn Bàn',()=>[tru('#f5c04f',[0,.28,0],[.86,.6,.86],{t:-.3}),tru('#fff2c4',[0,-.33,0],[1.06,.05,1.06]),S('#fff6d8',[0,-.4,0],[.34,.24,.34]),tru(NAU,[0,-.75,0],[.08,.45,.08]),tru(DO,[0,-1.16,0],[.62,.09,.62]),tru(NAU,[0,.92,0],[.18,.07,.18]),...mat(.2,.89),...tay(.93,.02,0,.5)]],
 ['Ghế Gỗ',()=>[hop('#c98b52',[0,.42,-.34],[.78,.6,.13]),hop('#e0a86c',[0,.42,-.24],[.66,.47,.1]),hop('#c98b52',[0,-.34,.12],[.86,.12,.6]),S('#2f8f83',[0,-.2,.14],[.74,.12,.5],{e1:.6,e2:.4}),...[[-1,1],[1,1],[-1,-1],[1,-1]].map(([a,b])=>tru('#a9703d',[a*.68,-.82,.12+b*.42],[.09,.42,.09],{t:.15})),...mat(.48,-.13,.95),...tay(.86,.3,-.3)]],
 ['Đồng Hồ',()=>[tru('#2f8f83',[0,0,0],[.95,.3,.95],{rx:PI/2}),tru(KEM,[0,0,.28],[.78,.06,.78],{rx:PI/2}),...Array.from({length:12},(_,i)=>{const g=i*PI/6;return S(i%3?'#b8ad95':DO,[Math.sin(g)*.64,Math.cos(g)*.64,.35],[.04,.04,.02])}),...HAI.map(i=>S('#f0b73f',[i*.5,.93,0],[.32,.22,.26],{rz:-i*.5})),tru(NAU,[0,1,0],[.05,.16,.05]),...mat(.06,.36,1.05,.26),...tay(.93,-.05),...chan(.4,-.8)]],
-['Máy Ảnh',()=>[hop('#46586b',[0,-.08,0],[1.08,.7,.36]),hop('#d9c9a8',[0,.42,0],[1.09,.2,.38]),hop('#46586b',[0,.7,0],[.36,.16,.28]),tru(DO,[.75,.67,0],[.15,.08,.15]),tru('#d9c9a8',[0,-.08,.42],[.36,.14,.36],{rx:PI/2}),tru(NAU,[0,-.08,.54],[.27,.06,.27],{rx:PI/2}),S('#6fa9c9',[0,-.08,.6],[.18,.18,.05]),S('#ffffff',[.07,0,.65],[.05,.05,.02]),...HAI.flatMap(i=>[S(KEM,[i*.68,.04,.36],[.2,.22,.06]),S(NAU,[i*.66,.04,.42],[.09,.12,.04],{mat:1}),S('#f2a097',[i*.75,-.3,.36],[.11,.065,.02])]),T(KEM,[0,-.52,.37],[.15,.1,.15],{a:PI,r:.2,rz:PI}),...tay(1.08,-.1,0,.55),...chan(.4,-.72)]],
+['Máy Ảnh',()=>[hop('#46586b',[0,-.08,0],[1.08,.7,.36]),hop('#d9c9a8',[0,.42,0],[1.09,.2,.38]),hop('#46586b',[0,.7,0],[.36,.16,.28]),tru(DO,[.75,.67,0],[.15,.08,.15]),tru('#d9c9a8',[0,-.08,.42],[.36,.14,.36],{rx:PI/2}),tru(NAU,[0,-.08,.54],[.27,.06,.27],{rx:PI/2}),S('#6fa9c9',[0,-.08,.6],[.18,.18,.05]),S('#ffffff',[.07,0,.65],[.05,.05,.02]),...HAI.flatMap(i=>[S(KEM,[i*.68,.06,.36],[.27,.29,.06]),S(NAU,[i*.65,.05,.42],[.155,.19,.04],{mat:1}),S('#ffffff',[i*.65+.05,.13,.455],[.055,.062,.02],{mat:1,sang:1}),S('#ffffff',[i*.65-.05,-.02,.46],[.026,.03,.012],{mat:1,sang:1}),S('#ff9d9a',[i*.8,-.33,.36],[.14,.08,.03])]),...mieng(KEM,0,-.52,.375,1.1),...tay(1.08,-.1,0,.55),...chan(.4,-.72)]],
 ['Nồi Cơm',()=>[S('#fdfaf2',[0,-.16,0],[1,.66,.92],{e1:.45}),S('#e4525c',[0,-.62,0],[.94,.24,.87],{e1:.5}),T('#cfc5b0',[0,.2,0],[.98,.92,.8],{rx:PI/2,r:.03}),S('#efe7d6',[0,.36,0],[.92,.34,.86],{e1:.8}),T(NAU,[0,.5,0],[.5,.38,.5],{a:PI,r:.13}),...mat(-.06,.93),...tay(1,-.12,0,.55),...chan(.4,-.78)]],
 ['Xô Nước',()=>[tru('#4b8fc4',[0,-.2,0],[.76,.66,.76],{t:.17}),T('#2f6f9f',[0,.44,0],[.9,.9,.9],{rx:PI/2,r:.07}),...[[-.4,.5,.2,.26],[0,.57,.3,.3],[.42,.5,.15,.25],[-.15,.65,-.2,.3],[.25,.75,0,.22],[-.42,.8,.05,.13],[.52,.88,.1,.09]].map(([x,y,z,r])=>S('#f4fbff',[x,y,z],[r,r,r])),T('#7c8896',[0,.42,0],[.93,.75,.93],{a:PI,r:.035}),...mat(-.08,.79),...tay(.84,-.02),...chan(.32,-.82)]],
 ['Ấm Trà',()=>[S('#3f7fae',[0,-.18,0],[.9,.74,.86],{e1:.85}),S('#5b97c2',[0,.44,0],[.52,.18,.5]),S('#f0b73f',[0,.66,0],[.13,.13,.13]),T('#f0b73f',[0,.36,0],[.56,.56,.56],{rx:PI/2,r:.05}),tru('#3f7fae',[.98,.14,0],[.15,.42,.15],{rz:-.7,t:-.25}),T('#3f7fae',[-.9,-.12,0],[.36,.42,.36],{r:.22}),...HAI.map((i,j)=>S('#ffffff',[1.35+i*.05,.78+j*.2,0],[.07,.09,.07])),...mat(-.08,.86),...chan(.34,-.78)]],
-['Bàn Ủi',()=>[S('#9fb0bf',[.05,-.7,0],[.13,1.18,.62],{e1:.35,e2:.5,t:-.3,rz:-PI/2}),S('#e07a4f',[-.05,-.28,0],[.45,1.05,.5],{e1:.45,e2:.6,t:-.3,rz:-PI/2}),T(NAU,[-.15,.05,0],[.62,.62,.62],{a:PI,r:.17}),...mat(-.22,.55,.9,.3,-.2),...HAI.flatMap(i=>[S(NAU,[i*.35,-1,.05],[.065,.24,.065],{e1:.7}),S(DO,[i*.35,-1.19,.14],[.17,.1,.25])])]],
+['Bàn Ủi',()=>[S('#9fb0bf',[.05,-.7,0],[.13,1.18,.62],{e1:.35,e2:.5,t:-.3,rz:-PI/2}),S('#e07a4f',[-.05,-.28,0],[.45,1.05,.5],{e1:.45,e2:.6,t:-.3,rz:-PI/2}),T(NAU,[-.15,.05,0],[.62,.62,.62],{a:PI,r:.17}),...mat(-.22,.55,.9,.3,-.2),...HAI.flatMap(i=>[S(NAU,[i*.35,-1,.05],[.065,.24,.065],{e1:.7}),S(DO,[i*.35,-1.14,.12],[.21,.14,.27])])]],
 ['Điện Thoại',()=>[hop(NAU,[0,.02,0],[.7,1,.15]),hop('#ffe9b8',[0,.02,.09],[.61,.88,.09]),hop(NAU,[0,.8,.17],[.18,.035,.03]),...[[-.33,'#2f8f83'],[0,'#e4525c'],[.33,'#4b8fc4']].map(([x,c])=>hop(c,[x,-.55,.18],[.12,.12,.03])),...mat(.24,.19),...tay(.74,-.02),...chan(.3,-.88)]],
 ['Phong Thư',()=>[hop('#f1ddb5',[0,-.06,0],[1.1,.72,.17]),...HAI.map(i=>S('#cfae74',[i*.52,.3,.17],[.045,.62,.035],{rz:-i*1.02,e1:.6})),S(DO,[0,.02,.2],[.17,.17,.06]),S('#e4525c',[0,.02,.25],[.09,.09,.03]),...mat(-.3,.18,.95,.42),...tay(1.08,-.02,0,.55),...chan(.4,-.74)]],
 ['Nón Lá',()=>[S('#f7d9b8',[0,-.28,0],[.68,.6,.64]),tru('#ecd08f',[0,.42,0],[.66,.5,.66],{t:-.96}),T('#cda75c',[0,-.06,0],[1.27,1.27,1.27],{rx:PI/2,r:.025}),T('#d9b86f',[0,.22,0],[.92,.92,.92],{rx:PI/2,r:.018}),T('#d9b86f',[0,.5,0],[.56,.56,.56],{rx:PI/2,r:.022}),...HAI.map(i=>S(DO,[i*.6,-.42,.2],[.05,.42,.09],{rz:i*.25})),S(DO,[0,-.86,.42],[.2,.08,.08]),...mat(-.36,.62,.92),...tay(.64,-.62,0,.42),...chan(.26,-.82)]],
@@ -197,27 +220,29 @@ function mo(){if(ok!==null)return ok;
  gl.enable(gl.DEPTH_TEST);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);return ok=true}
 const mau=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),kho={};
 
-function ve(so,cap,{goc=0,t=0,nhay=0,xam=false,px=320}={}){
- if(!mo())return null;
- if(cv.width!==px)cv.width=cv.height=px;
- gl.viewport(0,0,px,px);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+function dat(w,h){if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
+function ve(so,cap,o={}){
+ if(!mo())return null;const px=o.px||320;dat(px,px);
  const f=1/Math.tan(.235),ne=1,fa=30,cam=[0,1.3,8.6],ng=Math.atan2(cam[1]-.2,cam[2]);
- const VP=mul(F([f,0,0,0,0,f,0,0,0,0,(fa+ne)/(ne-fa),-1,0,0,2*fa*ne/(ne-fa),0]),mul(quay('x',ng),dich(-cam[0],-cam[1],-cam[2])));
+ return phan(so,cap,{...o,cam,VP:mul(F([f,0,0,0,0,f,0,0,0,0,(fa+ne)/(ne-fa),-1,0,0,2*fa*ne/(ne-fa),0]),mul(quay('x',ng),dich(-cam[0],-cam[1],-cam[2])))})}
+// Vẽ nhân vật với máy ảnh đặt tùy ý (dùng khi nhân vật đứng trên thẻ thật)
+function veAR(so,cap,o){if(!mo())return null;dat(o.w,o.h);return phan(so,cap,o)}
+function phan(so,cap,{goc=0,t=0,nhay=0,xam=false,noi=0,to=1,VP,cam}){
  gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.mat_,cam);gl.uniform1f(U.xam,xam?1:0);gl.uniform1f(U.bong,0);
  const ds=kho[so+'_'+cap]||(kho[so+'_'+cap]=[...DS[so][1](),...tim(cap)]);
- const tho=Math.sin(t*2.2)*.018,len=Math.sin(PI*Math.min(1,nhay))*.32,chop=t>.5&&(t%3.7)<.13?.12:1;
- const G=mul(dich(0,-1.28+len,0),mul(quay('y',goc),mul(co(1-tho,1+tho,1-tho),dich(0,1.28,0))));
+ const tho=Math.sin(t*2.2)*.018+(noi?Math.sin(t*13)*.012:0),len=Math.sin(PI*Math.min(1,nhay))*.32,chop=t>.5&&(t%3.7)<.13?.12:1,ha=noi?.35+.65*Math.abs(Math.sin(t*9)*Math.cos(t*3.1)):0;
+ const G=mul(mul(dich(0,-1.28+len,0),mul(quay('z',Math.sin(t*1.7)*.035),quay('y',goc))),mul(co(to*(1-tho),to*(1+tho),to*(1-tho)),dich(0,1.28,0)));
  const ve1=(m,M,is)=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.uniformMatrix4fv(U.M,false,M);gl.uniform3fv(U.is,is);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)};
  for(const p of ds){
-  if(xam&&p.tim)continue;
-  const s=[...p.s];if(p.mat)s[1]*=chop;
-  let M=mul(dich(...p.p),mul(quay('z',p.rz||0),mul(quay('x',p.rx||0),co(...s))));
+  if(xam&&p.tim||p.noi&&!ha||p.sang&&chop<1)continue;
+  const s=[...p.s],q=[...p.p];if(p.mat)s[1]*=chop;if(p.noi)s[1]*=ha;
+  let M=mul(dich(...q),mul(quay('z',p.rz||0),mul(quay('x',p.rx||0),co(...s))));
   if(p.piv){const g=p.ben>0?2.45+(t?Math.sin(t*5)*.28:0):-.42-Math.sin(t*2.2)*.06;M=mul(dich(...p.piv),mul(quay('z',g),M))}
   if(p.tim)M=mul(dich(0,Math.sin(t*2.2+.6)*.05,0),M);
   gl.uniform3fv(U.c,mau(p.c));ve1(lay(p),mul(G,M),s.map(v=>1/(v*v)));
  }
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(U.bong,1);
- ve1(lay(S(NAU,[0,0,0],[1,1,1])),mul(dich(0,-1.29,0),co(1.25*(1-len*.5),.001,1-len*.5)),[1,1,1]);gl.disable(gl.BLEND);
+ ve1(lay(S(NAU,[0,0,0],[1,1,1])),mul(dich(0,-1.29,0),co(to*1.25*(1-len*.5),.001,to*(1-len*.5))),[1,1,1]);gl.disable(gl.BLEND);
  return cv}
 
 /* --- ảnh nhỏ cho bộ thẻ, và hình sống cho trang thẻ --- */
@@ -239,7 +264,7 @@ function song(el,so,cap){
   const t=(n-t0)/1000+.3,a=ve(so,cap,{goc:goc+(it?0:Math.sin(t*.6)*.16),t:it?0:t,nhay:it?1:nh,px});
   c.clearRect(0,0,px,px);c.drawImage(a,0,0);if(!it)requestAnimationFrame(khung)}
  khung(tr)}
-return{ten:DS.map(d=>d[0]),tam,song,ve}})();
+return{ten:DS.map(d=>d[0]),tam,song,ve,veAR,tatSong:()=>{if(dang)dang.tat=1}}})();
 
 </script>
 <script>
@@ -289,6 +314,117 @@ function veQR(chu){const m=maQR(chu);if(!m)return'';const n=m.length+8;let d='';
 
 </script>
 <script>
+/* ===== QUÉT THẺ BẰNG CAMERA: tự viết, xử lý ngay trên máy, không gửi hình đi đâu =====
+   Mốc trên thẻ = mã QR nằm trong khung đen. Khung dày 3 ô, lề trắng 4 ô, bên trong là mã QR. */
+const VIEN=3,LE=4;
+function veMoc(chu){const q=maQR(chu);if(!q)return'';const n=q.length+2*(VIEN+LE);let d='';q.forEach((h,y)=>h.forEach((o,x)=>{if(o)d+=`M${x+VIEN+LE} ${y+VIEN+LE}h1v1h-1z`}));
+ return`<svg class="qr" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="Mã QR"><path d="M0 0h${n}v${n}H0z"/><path fill="#fff" d="M${VIEN} ${VIEN}h${n-2*VIEN}v${n-2*VIEN}H${VIEN}z"/><path d="${d}"/></svg>`}
+
+const AR=(()=>{
+let bo=null,boUrl='';
+const nap=url=>{if(boUrl!==url){boUrl=url;bo=Array.from({length:16},(_,i)=>maQR(`${url}#/ar/${i+1}`))}return bo};
+const xam=(x,w,h)=>{const g=new Uint8Array(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(x[j]*77+x[j+1]*150+x[j+2]*29)>>8;return g};
+
+/* 1. Tìm các hình bốn cạnh tối màu trong ảnh nhỏ */
+function tuGiac(g,w,h){
+ const W=w+1,tp=new Uint32Array(W*(h+1));
+ for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=g[y*w+x];tp[(y+1)*W+x+1]=tp[y*W+x+1]+s}}
+ const r=Math.max(w,h)>>4,nh=new Int32Array(w*h),cha=[0];
+ const goc=a=>{while(cha[a]!==a)a=cha[a]=cha[cha[a]];return a};
+ for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);
+  for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1),i=y*w+x;
+   if(g[i]*(x1-x0)*(y1-y0)>=(tp[y1*W+x1]-tp[y0*W+x1]-tp[y1*W+x0]+tp[y0*W+x0])*.78)continue;
+   let k=0;const gop=b=>{if(b){b=goc(b);if(!k)k=b;else if(b!==k){const a=Math.min(k,b);cha[Math.max(k,b)]=a;k=a}}};
+   if(x)gop(nh[i-1]);if(y){gop(nh[i-w]);if(x)gop(nh[i-w-1]);if(x<w-1)gop(nh[i-w+1])}
+   if(!k){k=cha.length;cha.push(k)}nh[i]=k}}
+ const m=new Map;
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++)if(nh[i]){const k=nh[i]=goc(nh[i]);let o=m.get(k);if(!o)m.set(k,o={k,n:0,sx:0,sy:0,a:x,b:y,c:x,d:y});o.n++;o.sx+=x;o.sy+=y;if(x<o.a)o.a=x;if(x>o.c)o.c=x;if(y>o.d)o.d=y}
+ const ra=[];
+ for(const o of m.values()){
+  const bw=o.c-o.a+1,bh=o.d-o.b+1,ti=o.n/(bw*bh);
+  if(Math.max(bw,bh)<36||Math.min(bw,bh)<14||ti<.05||ti>.5||o.a<1||o.b<1||o.c>w-2||o.d>h-2)continue;
+  const xa=f=>{let t=-1/0,p=null;for(let y=o.b;y<=o.d;y++)for(let x=o.a;x<=o.c;x++)if(nh[y*w+x]===o.k){const v=f(x,y);if(v>t){t=v;p=[x,y]}}return[p,t]};
+  const cx=o.sx/o.n,cy=o.sy/o.n,[A]=xa((x,y)=>(x-cx)**2+(y-cy)**2),[C]=xa((x,y)=>(x-A[0])**2+(y-A[1])**2);
+  const L=Math.hypot(C[0]-A[0],C[1]-A[1]),kc=(x,y)=>((C[0]-A[0])*(y-A[1])-(C[1]-A[1])*(x-A[0]))/L,[B,b]=xa((x,y)=>-kc(x,y)),[E,e]=xa(kc);
+  if(b<L*.1||e<L*.1)continue;
+  const dt=L*(b+e)/2;if(o.n/dt<.13||o.n/dt>.45)continue;
+  ra.push([A,B,C,E]);// theo chiều kim đồng hồ trên ảnh
+ }
+ return ra}
+
+/* 2. Kéo bốn góc về đúng mép khung đen trên ảnh lớn */
+const lay=(o,x,y)=>{x-=o.x;y-=o.y;const i=Math.floor(x),j=Math.floor(y);if(i<0||j<0||i>=o.w-1||j>=o.h-1)return-1;const u=x-i,v=y-j,k=j*o.w+i,g=o.g;return(g[k]*(1-u)+g[k+1]*u)*(1-v)+(g[k+o.w]*(1-u)+g[k+o.w+1]*u)*v};
+function chinh(o,q){
+ const dg=q.map((P,i)=>{
+  const Q=q[(i+1)%4],dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L,R=Math.max(2.5,Math.min(6,L/47*2.4));let ds=[];
+  for(let a=0;a<22;a++){const t=.07+.86*a/21,x=P[0]+dx*t,y=P[1]+dy*t,v=[];for(let s=-R-1;s<=R+1;s+=.5)v.push(lay(o,x+nx*s,y+ny*s));
+   let b=0,bi=-1;for(let j=2;j<v.length-2;j++){if(v[j-2]<0||v[j+2]<0)continue;const d=v[j+2]-v[j-2];if(d>b){b=d;bi=j}}
+   if(bi<0||b<18)continue;const D=j=>j<2||j>v.length-3?0:v[j+2]-v[j-2],l=D(bi-1),r=D(bi+1),mau=l-2*b+r,s=-R-1+.5*(bi+(mau<0?Math.max(-1,Math.min(1,.5*(l-r)/mau)):0));ds.push([x+nx*s,y+ny*s])}
+  let g=null;
+  for(let v=0;v<3;v++){if(ds.length<6)return null;let mx=0,my=0;for(const p of ds){mx+=p[0];my+=p[1]}mx/=ds.length;my/=ds.length;let a=0,b=0,c=0;for(const p of ds){const u=p[0]-mx,w=p[1]-my;a+=u*u;b+=u*w;c+=w*w}
+   const th=.5*Math.atan2(2*b,a-c);g=[mx,my,Math.cos(th),Math.sin(th)];ds=ds.filter(p=>Math.abs((p[0]-mx)*g[3]-(p[1]-my)*g[2])<(v?.8:1.6))}
+  return g});
+ if(dg.some(x=>!x))return null;
+ return dg.map((b,i)=>{const a=dg[(i+3)%4],m=a[2]*b[3]-a[3]*b[2];if(Math.abs(m)<.05)return null;const t=((b[0]-a[0])*b[3]-(b[1]-a[1])*b[2])/m;return[a[0]+a[2]*t,a[1]+a[3]*t]})}
+
+/* 3. Phép chiếu từ mặt thẻ (ô vuông 0..1) ra ảnh */
+function chieu([a,b,c,d]){
+ const x=a[0]-b[0]+c[0]-d[0],y=a[1]-b[1]+c[1]-d[1],p=b[0]-c[0],q=d[0]-c[0],r=b[1]-c[1],s=d[1]-c[1],m=p*s-q*r,g=(x*s-q*y)/m,h=(p*y-x*r)/m;
+ return[b[0]-a[0]+g*b[0],d[0]-a[0]+h*d[0],a[0],b[1]-a[1]+g*b[1],d[1]-a[1]+h*d[1],a[1],g,h,1]}
+const diem=(H,u,v)=>{const w=H[6]*u+H[7]*v+1;return[(H[0]*u+H[1]*v+H[2])/w,(H[3]*u+H[4]*v+H[5])/w]};
+
+/* 4. Đọc lưới ô rồi so với 16 mã đã biết, ở cả 4 hướng xoay.
+   16 mã giống nhau tới 94%, nên sau khi chọn mã khớp nhất phải kiểm lại riêng ở những ô khác nhau. */
+function nhan(o,q){
+ let kq=null;const H=chieu(q),luoi={},ds=[];
+ for(let id=0;id<16;id++){const c=bo[id];if(!c)continue;const n=c.length,O=n+2*(VIEN+LE),e=VIEN+LE;
+  if(!luoi[n]){const v=new Float32Array(O*O);let d=0,nd=0,t=0,nt=0;
+   for(let y=0;y<O;y++)for(let x=0;x<O;x++){const g=lay(o,...diem(H,(x+.5)/O,(y+.5)/O));if(g<0)return null;v[y*O+x]=g;const k=Math.min(x,y,O-1-x,O-1-y);if(k===1){d+=g;nd++}else if(k>VIEN&&k<VIEN+LE-1){t+=g;nt++}}
+   d/=nd;t/=nt;const ng=(d+t)/2;
+   luoi[n]=t-d<28?[]:[0,1,2,3].map(r=>{const b=new Uint8Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=r===0?x:r===1?n-1-y:r===2?n-1-x:y,Y=r===0?y:r===1?x:r===2?n-1-y:n-1-x;b[y*n+x]=v[(Y+e)*O+X+e]<ng?1:0}return b})}
+  luoi[n].forEach((b,r)=>{let s=0;for(let y=0,i=0;y<n;y++)for(let x=0;x<n;x++,i++)if(b[i]===c[y][x])s++;s/=n*n;ds.push({id:id+1,r,s,b,c});if(!kq||s>kq.s)kq=ds[ds.length-1]})}
+ if(!kq||kq.s<.79)return null;
+ for(let id=0;id<16;id++){const c=bo[id],n=kq.c.length;if(id+1===kq.id||!c||c.length!==n)continue;let kh=0,du=0;
+  for(let y=0,i=0;y<n;y++)for(let x=0;x<n;x++,i++)if(c[y][x]!==kq.c[y][x]){kh++;if(kq.b[i]===kq.c[y][x])du++}
+  if(du/kh<.72)return null}
+ return kq}
+
+/* Tìm thẻ trong một khung hình. c: canvas đang giữ khung hình; truoc: kết quả lần trước */
+const nho=document.createElement('canvas'),cat=document.createElement('canvas'),cn=nho.getContext('2d',{willReadFrequently:true}),cc=cat.getContext('2d',{willReadFrequently:true});
+function tim(c,url,truoc){
+ nap(url);const W=c.width,H=c.height,k=Math.min(1,640/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);
+ if(nho.width!==w||nho.height!==h){nho.width=w;nho.height=h}cn.drawImage(c,0,0,w,h);
+ const ds=tuGiac(xam(cn.getImageData(0,0,w,h).data,w,h),w,h).sort((a,b)=>Math.hypot(b[0][0]-b[2][0],b[0][1]-b[2][1])-Math.hypot(a[0][0]-a[2][0],a[0][1]-a[2][1])).slice(0,8);
+ for(const s of ds){
+  const q=s.map(p=>[(p[0]+.5)/k,(p[1]+.5)/k]),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x=Math.max(0,Math.floor(Math.min(...xs)-10)),y=Math.max(0,Math.floor(Math.min(...ys)-10)),cw=Math.min(W,Math.ceil(Math.max(...xs)+10))-x,ch=Math.min(H,Math.ceil(Math.max(...ys)+10))-y;
+  if(cat.width<cw)cat.width=cw;if(cat.height<ch)cat.height=ch;cc.drawImage(c,x,y,cw,ch,0,0,cw,ch);
+  const o={g:xam(cc.getImageData(0,0,cw,ch).data,cw,ch),w:cw,h:ch,x:x+.5,y:y+.5},z=chinh(o,q);if(!z||z.some(p=>!p))continue;
+  const kq=nhan(o,z);if(kq){const g=[0,1,2,3].map(i=>z[(i+kq.r)%4]);return{id:kq.id,q:g,s:kq.s}}
+  if(truoc){// mờ quá không đọc được mã, nhưng khung vẫn ở chỗ cũ
+   const L=Math.hypot(truoc.q[0][0]-truoc.q[2][0],truoc.q[0][1]-truoc.q[2][1]);let tot=null;
+   for(let r=0;r<4;r++){const g=[0,1,2,3].map(i=>z[(i+r)%4]),d=Math.max(...g.map((p,i)=>Math.hypot(p[0]-truoc.q[i][0],p[1]-truoc.q[i][1])));if(d<L*.12&&(!tot||d<tot.d))tot={d,g}}
+   if(tot)return{id:truoc.id,q:tot.g,s:0}}
+ }
+ return null}
+
+/* 5. Từ bốn góc suy ra thẻ nằm đâu, nghiêng thế nào. Trục máy ảnh: x phải, y xuống, z ra xa. */
+const cg=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},ch=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],pha=(a,x,b,y)=>a.map((v,i)=>v*x+b[i]*y);
+function tuThe(q,W,H){
+ const f=.85*Math.max(W,H),h=chieu(q),cot=(a,b,c)=>[(a-W/2*c)/f,(b-H/2*c)/f,c],
+  h1=cot(h[0],h[3],h[6]),h2=cot(h[1],h[4],h[7]),h3=cot(h[2]+(h[0]+h[1])/2,h[5]+(h[3]+h[4])/2,1+(h[6]+h[7])/2);
+ let l=2/(Math.hypot(...h1)+Math.hypot(...h2));if(h3[2]<0)l=-l;
+ const t=h3.map(v=>v*l);let n=nn(cg(h1,h2));if(ch(n,t)>0)n=n.map(v=>-v);return{t,n,f}}
+
+/* 6. Đặt nhân vật đứng trên thẻ, luôn quay mặt về người xem. Nhìn thẳng từ trên xuống thì hơi ngả ra sau. */
+function mayAnh({t,n,f},W,H,co=.43){
+ const d=nn(t.map(v=>-v)),be=v=>pha(v,1,n,-ch(v,n)),g=nn(pha(be(d),1,be([0,1,0]),1)),a=Math.max(0,Math.min(1,.96-Math.atan2(ch(d,g),ch(d,n)))),
+  U=pha(n,Math.cos(a),g,-Math.sin(a)),Z=pha(g,Math.cos(a),n,Math.sin(a)),X=cg(U,Z),T=pha(t,1,U,1.29*co),ne=.2,fa=60,
+  P=[2*f/W,2*f/H],o=[X,U,Z].map(v=>[v[0]*co,-v[1]*co,-v[2]*co,0]).concat([[T[0],-T[1],-T[2],1]]),z=(fa+ne)/(ne-fa),y=2*fa*ne/(ne-fa);
+ return{VP:new Float32Array(o.flatMap(c=>[c[0]*P[0],c[1]*P[1],c[2]*z+c[3]*y,-c[2]])),cam:[X,U,Z].map(v=>-ch(v,T)/co)}}
+return{tim,tuThe,mayAnh,chieu,diem}})();
+
+</script>
+<script>
 /* ===== NHẬT KÝ SỐ “GIA ĐÌNH” ===== */
 const GOC='<!doctype html>\n'+document.documentElement.outerHTML;
 const $=s=>document.querySelector(s),m=$('#m'),N=16;
@@ -313,7 +449,7 @@ dau(){
  const k=keTiep(),c=dem(),t=D.the[(k||N)-1];
  m.innerHTML=`${nhap()}${matKho()}<section class="dau"><div><h1><i>Nhật ký số</i><b>Gia đình</b></h1>
  <p>16 thẻ yêu thương, đi từ một lời nói nhỏ đến một điều lớn. Làm xong một thẻ, bạn gặp một người bạn mới và ghi lại ngày hôm đó.</p>
- ${k?`<a class="nut" href="#/the/${k}">Mở thẻ ${k}</a>`:`<a class="nut" href="#cua" data-cuon>Đến cánh cửa tổng hợp</a>`}
+ ${k?`<a class="nut" href="#/the/${k}">Mở thẻ ${k}</a>`:`<a class="nut" href="#cua" data-cuon>Đến cánh cửa tổng hợp</a>`} <a class="nut phu" href="#/ar">Quét thẻ</a>
  <p class="nho" style="margin-top:14px">${c?`Bạn đã làm xong ${c} trong 16 thẻ.`:'Bạn chưa mở thẻ nào.'}</p></div>
  <canvas tabindex="0" role="img" aria-label="Nhân vật ${esc(V3.ten[t.nv])}"></canvas></section>
  ${D.muc.map((ten,i)=>`<section class="muc"><h2>${esc(ten)}</h2><div class="luoi">${[1,2,3,4].map(j=>{const n=i*4+j,x=D.the[n-1],r=xong(n);return`<a class="the${n===k?' ke':''}" style="${nen(n)}" href="#/the/${n}" aria-label="Thẻ ${n}${r?', đã xong':''}: ${esc(x.viec)}"><span class="so">${n}</span>${r?`<span class="dau-ngay">${ngay(nk[n].ngay).slice(0,5)}</span>`:''}<img alt="" src="${V3.tam(x.nv,n,!r)}"><span class="v">${esc(x.viec)}</span></a>`}).join('')}</div></section>`).join('')}
@@ -331,8 +467,16 @@ khen(n){
  const t=D.the[n-1];
  m.innerHTML=`<a class="ve" href="#/the/${n}">← Xem lại thẻ ${n}</a><article class="lon khen" style="${nen(n)}"><canvas tabindex="0" role="img" aria-label="Nhân vật ${esc(V3.ten[t.nv])}, kéo để xoay"></canvas>
  <h1 style="font-size:1.25rem">${esc(V3.ten[t.nv])}</h1><p class="loi">${esc(t.khen)}</p><a class="an" href="#/nhat-ky/${n}">${esc(t.link)}</a>
- <p class="nho" style="margin:14px 0 0">Kéo để xoay, chạm để nhân vật nhảy. Bấm dòng chữ gạch chân để ghi nhật ký.</p></article>`;
+ <p class="nho" style="margin:14px 0 0">Kéo để xoay, chạm để nhân vật nhảy. Bấm dòng chữ gạch chân để ghi nhật ký.</p><p style="margin:14px 0 0"><a href="#/ar/${n}">Có thẻ giấy? Gọi ${esc(V3.ten[t.nv])} ra đứng trên thẻ</a></p></article>`;
  V3.song($('canvas'),t.nv,n)},
+ar(n){
+ const ten=n?V3.ten[D.the[n-1].nv]:'nhân vật';
+ m.innerHTML=`<a class="ve" href="#/">← Về bộ thẻ</a><section class="vo mt"><h1>${n?`${esc(ten)} đang trốn trong thẻ ${n}`:'Quét thẻ'}</h1>
+ <ol style="margin:14px 0 22px"><li>Đặt thẻ nằm trên bàn, chỗ đủ sáng.</li><li>Bấm nút dưới đây và chọn “Cho phép” khi máy hỏi dùng camera.</li><li>Hướng camera vào ô vuông viền đen, bật tiếng để nghe.</li></ol>
+ <button class="nut" id="goi" style="margin:0">Gọi ${esc(ten)} ra</button><p class="loi-nhap" id="lo" role="alert"></p>
+ ${n?`<p style="margin:14px 0 0"><a href="#/the/${n}/khen">Xem nhân vật không cần camera</a></p>`:''}
+ <p class="nho" style="margin:16px 0 0">Hình từ camera chỉ xử lý ngay trên máy của bạn, không lưu lại và không gửi đi đâu.</p></section>`;
+ $('#goi').onclick=()=>moQuet(n)},
 nhatky(n){
  const x=nk[n]||{ngay:nay(),o:[]};
  m.innerHTML=`<a class="ve" href="#/the/${n}">← Xem lại thẻ ${n}</a>${matKho()}<form class="vo" novalidate><h1>Điểm danh thẻ ${n}</h1><p class="nhac">${esc(D.the[n-1].viec)}</p>
@@ -388,16 +532,75 @@ soan(){
   a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);bao('Đã tải file index.html')};
  $('#lui').onclick=()=>{$('#hoi2').innerHTML=`<p style="margin:16px 0 8px">Bỏ hết lời nhóm đã sửa trên máy này?</p><button class="nut xoa" id="co">Bỏ hết</button>`;$('#co').onclick=()=>{D=structuredClone(BAN);kho.xoa('the');T.soan();scrollTo(0,0);bao('Đã trả về lời ban đầu')}}},
 in(){
- m.innerHTML=`<a class="ve" href="#/soan">← Về Soạn thẻ</a><div class="an-in"><h1 style="font-size:2.2rem;margin-bottom:10px">In thẻ và mã QR</h1><p style="max-width:44em">Đăng trang web lên mạng trước, rồi dán địa chỉ vào đây. Quét mã trên mỗi thẻ sẽ mở đúng nhân vật của thẻ đó.</p>
+ m.innerHTML=`<a class="ve" href="#/soan">← Về Soạn thẻ</a><div class="an-in"><h1 style="font-size:2.2rem;margin-bottom:10px">In thẻ và mã QR</h1><p style="max-width:44em">Đăng trang web lên mạng trước, rồi dán địa chỉ vào đây. Quét mã trên thẻ, nhân vật của thẻ đó sẽ hiện ra đứng trên thẻ và nói chuyện.</p>
  <label for="u">Địa chỉ trang web</label><input type="url" id="u" placeholder="https://…" value="${esc(D.url)}"><p class="loi-nhap" id="lo" role="alert"></p><p><button class="nut" id="in" style="margin:12px 0 24px">In 16 thẻ</button></p></div><div class="inthe"></div>`;
- const ve=()=>{const u=$('#u').value.trim().replace(/#.*$/,''),dung=/^https?:\/\/[^\s]+$/.test(u)&&!!maQR(u+'#/the/16/khen');$('#lo').textContent=u&&!dung?'Địa chỉ phải bắt đầu bằng https:// và không quá dài.':'';$('#in').disabled=!dung;$('#in').style.opacity=dung?1:.45;
-  $('.inthe').innerHTML=D.the.map((t,i)=>`<div class="tin" style="${nen(i+1)}"><div class="so">${i+1}</div><div class="v">${esc(t.viec)}</div>${`<img alt="" src="${V3.tam(t.nv,i+1,false)}">`}${dung?veQR(`${u}#/the/${i+1}/khen`):''}</div>`).join('');return u};
+ const ve=()=>{const u=$('#u').value.trim().replace(/#.*$/,''),dung=/^https?:\/\/[^\s]+$/.test(u)&&!!maQR(u+'#/ar/16');$('#lo').textContent=u&&!dung?'Địa chỉ phải bắt đầu bằng https:// và không quá dài.':'';$('#in').disabled=!dung;$('#in').style.opacity=dung?1:.45;
+  $('.inthe').innerHTML=D.the.map((t,i)=>`<div class="tin" style="${nen(i+1)}"><div class="so">${i+1}</div><div class="v">${esc(t.viec)}</div>${`<img alt="" src="${V3.tam(t.nv,i+1,false)}">`}${dung?veMoc(`${u}#/ar/${i+1}`)+'<div class="goi">Quét để gọi mình ra nhé!</div>':''}</div>`).join('');return u};
  ve();$('#u').oninput=()=>{D.url=ve();kho.ghi('the',D)};$('#in').onclick=()=>print()}
 };
+/* ===== Màn hình camera ===== */
+let quet=null;
+function dongQuet(){if(!quet)return;const q=quet;quet=null;q.tat=true;q.dong?.getTracks().forEach(t=>t.stop());q.el?.remove();clearInterval(q.go);try{speechSynthesis.cancel()}catch(e){}}
+function giongViet(){try{const v=speechSynthesis.getVoices();return v.length?v.find(x=>/^vi/i.test(x.lang))||false:null}catch(e){return false}}
+async function moQuet(){
+ dongQuet();const nut=$('#goi'),q=quet={tat:false};
+ try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}// mở khóa tiếng trên iPhone
+ if(!navigator.mediaDevices?.getUserMedia){$('#lo').textContent='Trình duyệt này không mở được camera. Bạn mở trang bằng Safari hoặc Chrome, đừng mở trong Zalo hay Facebook.';quet=null;return}
+ nut.disabled=true;nut.textContent='Đang mở camera…';
+ const lui=t=>{if(quet===q)quet=null;q.dong?.getTracks().forEach(x=>x.stop());if(!nut.isConnected)return;nut.disabled=false;nut.textContent='Thử lại';$('#lo').textContent=t};
+ try{q.dong=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}})}
+ catch(e){return lui(e.name==='NotAllowedError'?'Camera đang bị chặn. Bạn vào cài đặt của trình duyệt, cho phép trang này dùng camera rồi thử lại.':e.name==='NotFoundError'?'Máy này không có camera.':'Chưa mở được camera. Bạn đóng ứng dụng khác đang dùng camera rồi thử lại.')}
+ if(q.tat){q.dong.getTracks().forEach(t=>t.stop());return}
+ const v=document.createElement('video');v.playsInline=true;v.muted=true;v.srcObject=q.dong;
+ try{await v.play()}catch(e){return lui('Chưa mở được camera. Bạn bấm thử lại.')}
+ if(q.tat)return;V3.tatSong();
+ const el=q.el=document.createElement('div');el.className='ar';el.innerHTML=`<canvas aria-label="Hình từ camera"></canvas><p class="nhacar" role="status">Hướng camera vào ô vuông viền đen trên thẻ</p><button class="nut thoat">Đóng</button><div class="hop" hidden><div class="ten"></div><p class="cau"></p><div class="cuoi"><button class="lai">Nghe lại</button></div></div>`;
+ document.body.append(el);nut.disabled=false;nut.textContent='Quét lại';
+ const c=el.querySelector('canvas'),x=c.getContext('2d'),nh=el.querySelector('.nhacar'),hop=el.querySelector('.hop'),cau=el.querySelector('.cau'),cuoi=el.querySelector('.cuoi'),it=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ el.querySelector('.thoat').onclick=dongQuet;el.querySelector('.thoat').focus();
+ let so=0,ra=0,noi=false,truoc=null,thay=0,vt=null,pv=null,cho={id:0,n:0},vao=performance.now(),cu=-1,luot=0;
+ const nhac=t=>{if(nh.textContent!==t)nh.textContent=t};
+ function thoai(){
+  const t=D.the[so-1],l=++luot;clearInterval(q.go);cuoi.querySelector('.an')?.remove();hop.hidden=false;hop.querySelector('.ten').textContent=V3.ten[t.nv];
+  let i=0;const ve=()=>{cau.innerHTML=`<span>${esc(t.khen.slice(0,i))}</span><span>${esc(t.khen.slice(i))}</span>`};
+  if(it){i=t.khen.length;ve()}else{ve();q.go=setInterval(()=>{i++;ve();if(i>=t.khen.length)clearInterval(q.go)},48)}
+  noi=true;let het=false;
+  const xongLoi=()=>{if(het||q.tat||l!==luot)return;het=true;noi=false;const a=document.createElement('a');a.className='an';a.href='#/nhat-ky/'+so;a.textContent=t.link;cuoi.prepend(a)};
+  const g=giongViet(),dai=t.khen.length*48+900;
+  try{speechSynthesis.cancel()}catch(e){}
+  if(g===false)setTimeout(xongLoi,dai);
+  else{try{const u=q.u=new SpeechSynthesisUtterance(t.khen);u.lang='vi-VN';if(g)u.voice=g;u.pitch=1.25+(t.nv*5%8)*.09;u.rate=.98;u.onend=()=>setTimeout(xongLoi,250);u.onerror=()=>setTimeout(xongLoi,dai);speechSynthesis.speak(u)}catch(e){setTimeout(xongLoi,dai)}setTimeout(xongLoi,dai+5500)}
+ }
+ el.querySelector('.lai').onclick=()=>{if(so)thoai()};
+ function khung(n){
+  if(q.tat)return;requestAnimationFrame(khung);
+  if(v.readyState<2||!v.videoWidth)return;
+  const W=v.videoWidth,H=v.videoHeight;if(c.width!==W||c.height!==H){c.width=W;c.height=H;truoc=vt=pv=null}
+  x.drawImage(v,0,0);
+  if(v.currentTime!==cu){cu=v.currentTime;
+   const k=AR.tim(c,D.url,truoc&&n-thay<500?truoc:null);
+   if(k){
+    if(k.id===so||!so&&k.s||k.id!==so&&k.s&&(cho.n=cho.id===k.id?cho.n+1:1,cho.id=k.id,cho.n>4)){
+     const moi=k.id!==so,xa=!truoc||moi||n-thay>500;
+     if(!xa){const d=Math.max(...k.q.map((p,i)=>Math.hypot(p[0]-truoc.q[i][0],p[1]-truoc.q[i][1]))),a=.35+.65*Math.min(1,d/(W*.008));k.q=k.q.map((p,i)=>p.map((z,j)=>truoc.q[i][j]+(z-truoc.q[i][j])*a))}
+     const p=AR.tuThe(k.q,W,H);if(pv&&!xa){p.n=p.n.map((z,i)=>pv.n[i]+(z-pv.n[i])*.3);const l=Math.hypot(...p.n);p.n=p.n.map(z=>z/l);p.t=p.t.map((z,i)=>pv.t[i]+(z-pv.t[i])*.6)}
+     truoc=k;pv=p;thay=n;cho.n=0;if(moi){so=k.id;ra=n;thoai()}
+    }}}
+  if(pv&&n-thay<700){
+   nhac('');const s=(n-ra)/1000,u=Math.min(1,s/.6),to=it?1:Math.max(.02,1+2.2*(u-1)**3+1.2*(u-1)**2),a=AR.mayAnh(pv,W,H),h=V3.veAR(D.the[so-1].nv,so,{w:W,h:H,...a,to,t:it?0:s,nhay:it?1:s<.6?0:(s-.6)*2,noi:noi&&!it?1:0,goc:it?0:Math.sin(s*.8)*.14});
+   if(h)x.drawImage(h,0,0)}
+  else nhac(so?'Đưa thẻ trở lại khung hình':n-vao>8000?'Đưa máy lại gần hơn, giữ trọn ô vuông viền đen trong hình':'Hướng camera vào ô vuông viền đen trên thẻ');
+ }
+ requestAnimationFrame(khung)}
+addEventListener('keydown',e=>{if(e.key==='Escape')dongQuet()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)dongQuet()});
+
 function di(){
+ dongQuet();
  const p=location.hash.replace(/^#\/?/,'').split('/'),n=+p[1],ok=Number.isInteger(n)&&n>=1&&n<=N;
  $('#tin').textContent='';
  if(p[0]==='the'&&ok)p[2]==='khen'?T.khen(n):T.the(n);
+ else if(p[0]==='ar')T.ar(ok?n:0);
  else if(p[0]==='nhat-ky'&&ok)T.nhatky(n);
  else if(p[0]==='so')T.so();else if(p[0]==='tong-hop')T.tong();else if(p[0]==='soan')T.soan();else if(p[0]==='in')T.in();else T.dau();
  $('#f').innerHTML=`<a href="#/">Bộ thẻ</a><a href="#/so">Sổ nhật ký</a>${chuaDuyet()||p[0]==='soan'||p[0]==='in'?'<a href="#/soan">Soạn thẻ</a>':''}`;
